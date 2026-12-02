@@ -58,4 +58,14 @@ The editor module provides convenient commands.
 |**edit profile**| `Edit the active Zsh profile` |
 |**edit history**| `Open the Zsh history file` |
 
+🛠️ Built-in Tools
 
+|Command |Description|
+|:-------|:----------|
+|**termux-backup**| `Back up and restore utility for Termux home` |
+|**shell**| `can access android shell using shizuku` |
+|**pm**| `custom override script for androids built-in package manager` |
+
+Backup and restore tools should support configurable backup locations and safe restoration without overwriting existing data unexpectedly.
+
+package manager supports `enable` `disable` `suspend` `unsuspend` with shizuku adb to access `hide` `unhide` shizuku shuld be run with root access.
