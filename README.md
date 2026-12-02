@@ -10,23 +10,15 @@ Custom Themes: Modern, customizable Zsh prompts and themes.
 
 Plugin System: Modular plugins for shell productivity.
 
-Complete Zsh Profile: Organized .zshenv, .zprofile, .zshrc, and .zlogin.
-
-Environment Management: Centralized PATH, XDG directories, and environment variables.
+Complete Zsh Profile: Organized  .zshrc, theme.rc, and profile.
 
 Editor Integration: Automatically uses the selected $EDITOR.
 
 History Management: Advanced history configuration and editing shortcuts.
 
-Termux Utilities: Backup, restore, cleanup, and maintenance tools.
+Termux Utilities: Backup, restore, and shell maintenance.
 
 Smart Aliases: Shortcuts for frequently used commands.
-
-Navigation Tools: Convenient directory navigation functions.
-
-Modular Configuration: Enable or disable individual modules.
-
-Portable Design: Supports Termux and standard Linux environments.
 
 📁 Configuration Layout
 
