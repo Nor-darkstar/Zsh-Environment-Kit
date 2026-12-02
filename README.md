@@ -56,6 +56,6 @@ The editor module provides convenient commands.
 |:-------|:----------|
 |**edit filename**| `Open a file using the selected editor` |
 |**edit profile**| `Edit the active Zsh profile` |
-|**edit history**| `Open the Zsh history file'` |
+|**edit history**| `Open the Zsh history file` |
 
 
