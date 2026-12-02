@@ -33,8 +33,11 @@ Portable Design: Supports Termux and standard Linux environments.
 The project uses a modular configuration structure:
 
 ~/.config/zsh/
+
 ├── themes/
+
 ├── plugins/
+
 └── profile/
 
 Configuration files:
