@@ -39,7 +39,7 @@ The project uses a modular configuration structure:
 
 Configuration files:
 
-File
+||File||
 
 Purpose
 
