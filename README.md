@@ -41,7 +41,7 @@ Configuration files:
 
   | file    | Purpose                                                                                           |
 | :-------- | :------------------------------------------------------------------------------------------------ |
-| **.zshrcl**  | `Interactive shell configuration` |
-| ****  | ``   |
-| **** | `` |
+| **.zshrc**  | `Interactive shell configuration` |
+| **.profile**  | `Login shell initialization`   |
+| **11-custom.conf** | `Environment variables and PATH` |
 
