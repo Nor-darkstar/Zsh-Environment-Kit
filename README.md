@@ -39,14 +39,9 @@ The project uses a modular configuration structure:
 
 Configuration files:
 
-||File||
+  | file    | Purpose                                                                                           |
+| :-------- | :------------------------------------------------------------------------------------------------ |
+| **.zshrcl**  | `Interactive shell configuration` |
+| ****  | ``   |
+| **** | `` |
 
-Purpose
-
-.zshrc
-
-Interactive shell configuration
-
-.zlogin
-
-Login initialization after .zshrc
