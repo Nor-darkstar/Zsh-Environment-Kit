@@ -48,3 +48,14 @@ Configuration files:
 | **.profile**  | `Login shell initialization`   |
 | **11-custom.conf** | `Environment variables and PATH` |
 
+📝 Editor Shortcuts
+
+The editor module provides convenient commands.
+
+|Command |Description|
+|:-------|:----------|
+|**edit filename**| 'Open a file using the selected editor' |
+|**edit profile**| 'Edit the active Zsh profile' |
+|**edit history**| 'Open the Zsh history file' |
+
+
