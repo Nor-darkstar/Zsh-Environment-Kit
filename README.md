@@ -69,3 +69,4 @@ The editor module provides convenient commands.
 Backup and restore tools should support configurable backup locations and safe restoration without overwriting existing data unexpectedly.
 
 package manager supports `enable` `disable` `suspend` `unsuspend` with shizuku adb to access `hide` `unhide` shizuku shuld be run with root access.
+simply run `pm <command> package.name` for example :~ `pm disable com.instagram.android` or `pm suspend com.instagram.android`
