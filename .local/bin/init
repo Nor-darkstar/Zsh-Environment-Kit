@@ -6,11 +6,11 @@ ZAS_REPO="https://github.com/zsh-users/zsh-autosuggestions.git"
 SH_REPO="https://github.com/zsh-users/zsh-syntax-highlighting.git"
 GOGH_REPO="https://github.com/Gogh-Co/Gogh.git"
 
-PLUGINS_PATH="$HOME/.config/zsh/plugins"
+PLUGIN_PATH="$HOME/.config/zsh/plugins"
 APP_PATH="$HOME/.local/share/applications"
 
 packages=(
-    curl
+    #curl
     git
     helix
     htop
@@ -63,6 +63,5 @@ rm -rf ~/.bash_history && echo "bash history removed"
 echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
-zsh
-
+echo "exiting termux session in 3s"
 wait 3s && exit 0
