@@ -1,1 +1,13 @@
 #!/bin/bash
+
+for dir in Desktop Documents Downloads Music Pictures Public Templates Videos
+do
+    if [ -d "$dir" ]; then
+        echo "Already exists, skipping: $dir"
+    else
+        mkdir -p "$dir"
+        echo "Created: $dir"
+    fi
+done
+
+echo "All directories processed!"
