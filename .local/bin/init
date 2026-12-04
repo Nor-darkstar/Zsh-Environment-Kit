@@ -64,6 +64,9 @@ rm -rf ~/.bashrc
 echo "==bashrc removed=="
 rm -rf ~/.bash_history
 echo "==bash history removed=="
+rm -rf ~/LICENCE
+rm -rf ~/README.md
+echo "==misc-cleard"
 
 echo "================================"
 echo "       SETUP COMPLETED"
