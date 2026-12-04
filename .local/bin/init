@@ -57,12 +57,12 @@ echo "=====zsh-syntax-highlighting-placed====="
 git clone "$GOGH_REPO" "$APP_PATH/Gogh"
 echo "=====color-scheme-tool-placed====="
 
-zsh
 rm -rf ~/.bashrc && echo "bashrc removed"
 rm -rf ~/.bash_history && echo "bash history removed"
 
 echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
+zsh
 
 wait 3s && exit 0
