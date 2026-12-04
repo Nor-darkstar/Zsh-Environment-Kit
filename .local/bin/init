@@ -4,7 +4,10 @@
 HSS_REPO="https://github.com/zsh-users/zsh-history-substring-search.git"
 ZAS_REPO"="https://github.com/zsh-users/zsh-autosuggestions.git"
 SH_REPO="https://github.com/zsh-users/zsh-syntax-highlighting.git"
+GOGH_REPO="https://github.com/Gogh-Co/Gogh.git"
+
 PLUGINS_PATH="$HOME/.config/zsh/plugins"
+APP_PATH="$HOME/.local/share/applications"
 
 packages=(
     curl
@@ -15,6 +18,7 @@ packages=(
     micro
     ncurses-utils
     neofetch
+    rsync
     tmux
     termux-api
     wget
@@ -40,10 +44,25 @@ for package in "${packages[@]}"; do
     fi
 done
 
+git clone https://github.com/Nor-darkstar/zmux.git
+rsync -avh --progress zmux/ ~/
+echo "=====All Files Synced====="
+
 git clone "$HSS_REPO" "$PLUGIN_PATH/zsh-history-substring-search"
+echo "=====zsh-history-substring-search-placed====="
 git clone "$ZAS_REPO" "$PLUGIN_PATH/zsh-autosuggestions"
-git clone  "$SH_REPO" "$PLUGIN_PATH/zsh-syntax-highlighting"
+echo "=====zsh-autosuggestions-placed====="
+git clone "$SH_REPO" "$PLUGIN_PATH/zsh-syntax-highlighting"
+echo "=====zsh-syntax-highlighting-placed====="
+git clone "$GOGH_REPO" "$APP_PATH/Gogh"
+echo "=====color-scheme-tool-placed====="
+
+zsh
+rm -rf ~/.bashrc && echo "bashrc removed"
+rm -rf ~/.bash_history && echo "bash history removed"
 
 echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
+
+wait 3s && exit 0
