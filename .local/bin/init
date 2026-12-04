@@ -76,4 +76,5 @@ echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
 echo "restart-termux"
+exit 0
 
