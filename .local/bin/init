@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 # Termux Initial Setup Script
 HSS_REPO="https://github.com/zsh-users/zsh-history-substring-search.git"
@@ -75,6 +75,4 @@ echo "==misc-cleared"
 echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
-echo "restart-termux"
-exit 0
-
+zsh
