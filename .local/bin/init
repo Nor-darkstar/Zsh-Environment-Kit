@@ -75,7 +75,5 @@ echo "==misc-cleared"
 echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
-echo "exiting termux session in 3s"
-echo "2"
-echo "1"
-exit
+echo "restart-termux"
+
