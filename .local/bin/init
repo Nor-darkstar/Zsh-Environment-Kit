@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # Termux Initial Setup Script
 HSS_REPO="https://github.com/zsh-users/zsh-history-substring-search.git"
