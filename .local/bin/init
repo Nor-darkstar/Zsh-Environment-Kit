@@ -75,5 +75,3 @@ echo "==misc-cleared"
 echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
-zsh
-exit 0
