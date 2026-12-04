@@ -1,0 +1,187 @@
+# ==================================================
+# ZSH CONFIG — Final Version
+# ==================================================
+
+# --------------------------
+# Custom BIN Path
+# --------------------------
+
+#LOCAL_PATH="$HOME/.local/share/applications/Applications"
+#EMULATED_PATH="/storage/emulated/0/.local/share/applications/Applications"
+
+# Custom Profile Path
+PROFILE_PATH="/data/data/zsh/profile"
+
+#export PATH="$EMULATED_PATH/SandBoxed:$PATH"
+
+
+# --------------------------
+# Text Editor
+# --------------------------
+
+MICRO_EDITOR="micro"
+HELIX_EDITOR="helix"
+
+export EDITOR="$MICRO_EDITOR"
+export VISUAL="$HELIX_EDITOR"
+
+
+# --------------------------
+# Aliases
+# --------------------------
+
+# safety
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+
+# convenience
+alias copy='cp -r'
+alias move='mv'
+alias link='ln -s'
+
+# listing
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# navigation
+alias shift='cd'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# disk usage
+alias df='df -h'
+alias du='du -h'
+
+# exit function
+alias exit='exit 0'
+
+
+# --------------------------
+# Functions (Alphabetical)
+# --------------------------
+
+# remove alias conflict for edit
+unalias edit 2>/dev/null
+
+# edit - smart editor launcher
+edit() {
+    if [[ "$1" == "history" ]]; then
+        file="$HOME/.zhistory"
+        if [[ -f "$file" ]]; then
+            "$EDITOR" "$file"
+        else
+            echo "History file not found at $file"
+        fi
+
+    elif [[ "$1" == "profile" ]]; then
+        candidates=(
+            "$HOME/.profile"
+            "$HOME/.config/zsh/profile/profile"
+            "$PROFILE_PATH/profile"
+        )
+        found=""
+        for f in "${candidates[@]}"; do
+            if [[ -f "$f" ]]; then
+                found="$f"
+                break
+            fi
+        done
+
+        if [[ -n "$found" ]]; then
+            "$EDITOR" "$found"
+        else
+            echo "No profile found in selected locations"
+        fi
+
+    else
+        if [[ -n "$1" ]]; then
+            "$EDITOR" "$@"
+        else
+            "$EDITOR"
+        fi
+    fi
+}
+
+# balenaEtcher launcher
+#etcher() {
+#    "$EMULATED_PATH/balenaEtcher/start.sh" "$@"
+#}
+
+# Gamescope launcher
+#gamescope() {
+#	"$EMULATED_PATH/Gamescope/start.sh" "$@"
+#}
+
+#gamescopectl() {
+#	"$EMULATED_PATH/Gamescope/start.ctl" "$@"
+#}
+
+# Heroic Games Launcher
+#heroic() {
+#    "/storage/emulated/0/.local/share/HeroicGamesLauncher/start.sh" "$@"
+#}
+
+# hx - Helix editor
+hx() {
+    "$HELIX_EDITOR" "$@"
+}
+
+# micro - Micro editor
+#micro() {
+#    "$MICRO_EDITOR" "$@"
+#}
+
+# motrix launcher
+#motrix() {
+ #   "$EMULATED_PATH/Motrix/start.sh" "$@"
+#}
+
+# shell launcher
+shell() {
+	if [ "$#" -eq 0 ]; then
+		rish "$@"
+	else
+		rish -c "$*"
+	fi
+}
+
+# stacer launcher
+#stacer() {
+ #   "$EMULATED_PATH/Stacer/start.sh" "$@"
+#}
+
+# rusty-psn launcher
+#rusty-psn() {
+#    "$EMULATED_PATH/RustyPSN/start.sh "$@"
+#}
+
+# tdp - minimal CPU info
+tdp() {
+    if [[ -f /sys/class/powercap/intel-rapl/intel-rapl:0/constraint_0_power_limit_uw ]]; then
+        pl1=$(( $(cat /sys/class/powercap/intel-rapl/intel-rapl:0/constraint_0_power_limit_uw) / 1000000 ))
+        pl2=$(( $(cat /sys/class/powercap/intel-rapl/intel-rapl:0/constraint_1_power_limit_uw) / 1000000 ))
+        echo "PL1: ${pl1}W"
+        echo "PL2: ${pl2}W"
+    else
+        echo "TDP info not available on this system"
+    fi
+
+    cpu_name=$(lscpu | grep "Model name" | sed 's/Model name:[ \t]*//')
+    echo "Processor: $cpu_name"
+
+    if [[ -f /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq ]]; then
+        min_freq=$(awk "BEGIN {printf \"%.2f GHz\", $(cat /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq)/1000000}")
+    else
+        min_freq="N/A"
+    fi
+    echo "Minimum Frequency: $min_freq"
+
+    if [[ -f /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq ]]; then
+        max_freq=$(awk "BEGIN {printf \"%.2f GHz\", $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq)/1000000}")
+    else
+        max_freq=$(lscpu | grep "CPU max MHz" | awk '{printf "%.2f GHz\n", $4/1000}')
+    fi
+    echo "Max Frequency: $max_freq"
+}
