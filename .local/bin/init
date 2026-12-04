@@ -11,7 +11,7 @@ APP_PATH="$HOME/.local/share/applications"
 
 packages=(
     curl
-    #git
+    git
     helix
     htop
     mandoc
