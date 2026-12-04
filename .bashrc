@@ -2,7 +2,7 @@ termux-setup-storage
 rm -rf storage
 pkg update
 pkg upgrade
-pkg install zsh tmux termux-api mandoc ncurses-utils helix micro wget curl git neofetch htop xz-utils 
+pkg install rsync zsh tmux termux-api mandoc ncurses-utils helix micro wget curl git neofetch htop xz-utils 
 rsync -avh Zsh-Environment-Kit $(pwd) && echo "home restored"
 zsh
 rm -rf ~/.bashrc && echo "bashrc removed"
