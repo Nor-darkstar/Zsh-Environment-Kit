@@ -1,6 +1,10 @@
 #!/bin/bash
 
 # Termux Initial Setup Script
+HSS_REPO="https://github.com/zsh-users/zsh-history-substring-search.git"
+ZAS_REPO"="https://github.com/zsh-users/zsh-autosuggestions.git"
+SH_REPO="https://github.com/zsh-users/zsh-syntax-highlighting.git"
+PLUGINS_PATH="$HOME/.config/zsh/plugins"
 
 packages=(
     curl
@@ -35,6 +39,10 @@ for package in "${packages[@]}"; do
         fi
     fi
 done
+
+git clone "$HSS_REPO" "$PLUGIN_PATH/zsh-history-substring-search"
+git clone "$ZAS_REPO" "$PLUGIN_PATH/zsh-autosuggestions"
+git clone  "$SH_REPO" "$PLUGIN_PATH/zsh-syntax-highlighting"
 
 echo "================================"
 echo "       SETUP COMPLETED"
