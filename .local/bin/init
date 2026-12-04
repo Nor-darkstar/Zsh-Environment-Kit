@@ -57,11 +57,18 @@ echo "=====zsh-syntax-highlighting-placed====="
 git clone "$GOGH_REPO" "$APP_PATH/Gogh"
 echo "=====color-scheme-tool-placed====="
 
-rm -rf ~/.bashrc && echo "bashrc removed"
-rm -rf ~/.bash_history && echo "bash history removed"
+chsh -s zsh
+echo "==default-shell-changed=="
+
+rm -rf ~/.bashrc
+echo "==bashrc removed=="
+rm -rf ~/.bash_history
+echo "==bash history removed=="
 
 echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
 echo "exiting termux session in 3s"
-wait 3s && exit 0
+echo "2"
+echo "1"
+exit 0
