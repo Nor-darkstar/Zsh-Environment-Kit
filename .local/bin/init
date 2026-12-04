@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# Termux Initial Setup Script
+
+packages=(
+    curl
+    #git
+    helix
+    htop
+    mandoc
+    micro
+    ncurses-utils
+    neofetch
+    tmux
+    termux-api
+    wget
+    xz-utils
+    zsh
+)
+
+echo "================================"
+echo "      TERMUX INITIAL SETUP"
+echo "================================"
+
+for package in "${packages[@]}"; do
+    if dpkg -s "$package" >/dev/null 2>&1; then
+        echo "[SKIP] $package is already installed"
+    else
+        echo "[INSTALL] Installing $package..."
+
+        if pkg install -y "$package"; then
+            echo "[OK] $package installed successfully"
+        else
+            echo "[ERROR] Failed to install $package"
+        fi
+    fi
+done
+
+echo "================================"
+echo "       SETUP COMPLETED"
+echo "================================"
