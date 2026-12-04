@@ -1,0 +1,106 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+# ==========================================
+# Termux Home Backup & Restore
+# ==========================================
+
+# EASY CONFIGURATION
+BACKUP_DIR="/sdcard/Documents/.backup/termux"
+
+# Backup filename prefix
+BACKUP_PREFIX="termux-home"
+
+# ==========================================
+
+# Check storage permission
+if [ ! -d "/sdcard" ]; then
+    echo "Storage access not available!"
+    echo "Run: termux-setup-storage"
+    exit 1
+fi
+
+mkdir -p "$BACKUP_DIR" || exit 1
+
+backup_home() {
+    TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
+    BACKUP_FILE="$BACKUP_DIR/${BACKUP_PREFIX}-${TIMESTAMP}.tar.xz"
+
+    echo "Starting Termux home backup..."
+    echo "Source: $HOME"
+    echo "Destination: $BACKUP_FILE"
+
+    tar -cJpf "$BACKUP_FILE" \
+        --exclude="./.cache" \
+        -C "$HOME" .
+
+    if [ $? -eq 0 ]; then
+        echo " "
+        echo "Backup completed successfully!"
+        echo "File: $BACKUP_FILE"
+    else
+        echo "Backup failed!"
+        rm -f "$BACKUP_FILE"
+    fi
+}
+
+restore_home() {
+    echo "Available backups:"
+    echo " "
+
+    BACKUPS=("$BACKUP_DIR"/${BACKUP_PREFIX}-*.tar.xz)
+
+    if [ ! -f "${BACKUPS[0]}" ]; then
+        echo "No backups found!"
+        return
+    fi
+
+    select BACKUP_FILE in "${BACKUPS[@]}"; do
+        if [ -n "$BACKUP_FILE" ]; then
+            echo " "
+            echo "WARNING: This will overwrite existing files in HOME."
+            read -r -p "Continue? (y/n): " CONFIRM
+
+            if [[ "$CONFIRM" == "y" || "$CONFIRM" == "Y" ]]; then
+                echo "Restoring backup..."
+
+                tar -xJpf "$BACKUP_FILE" -C "$HOME"
+
+                if [ $? -eq 0 ]; then
+                    echo "Restore completed successfully!"
+                else
+                    echo "Restore failed!"
+                fi
+            else
+                echo "Restore cancelled."
+            fi
+            break
+        else
+            echo "Invalid selection."
+        fi
+    done
+}
+
+# ==========================================
+# MAIN MENU
+# ==========================================
+
+while true; do
+    echo " "
+    echo "================================"
+    echo "     TERMUX BACKUP MANAGER"
+    echo "================================"
+    echo "1. Backup Termux Home"
+    echo "2. Restore Termux Home"
+    echo "3. Exit"
+    echo "================================"
+
+    read -r -p "Select option: " OPTION
+
+    case "$OPTION" in
+        1) backup_home ;;
+        2) restore_home ;;
+        3) exit 0 ;;
+        *) echo "Invalid option!" ;;
+    esac
+done
+

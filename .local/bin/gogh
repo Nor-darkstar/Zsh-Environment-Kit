@@ -1,0 +1,3 @@
+#!/bin/bash
+APP_DIR="$HOME/.local/share/applications/Gogh"
+"$APP_DIR/gogh.sh" "$@"

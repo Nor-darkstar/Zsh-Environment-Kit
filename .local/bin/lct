@@ -1,0 +1,22 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+LAST_STATE="false"
+
+while true; do
+
+STATE=$(rish -c "dumpsys window policy" |  
+    grep -o 'mIsShowing=[a-z]*' |  
+    head -n 1 |  
+    cut -d= -f2)  
+
+
+if [ "$STATE" = "true" ] && [ "$LAST_STATE" = "false" ]; then  
+    echo "[LOCKED] Running pkg.d..."  
+    pkg.d  
+fi  
+
+LAST_STATE="$STATE"  
+
+sleep 2
+
+done
