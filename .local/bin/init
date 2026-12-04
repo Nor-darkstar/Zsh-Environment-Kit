@@ -2,7 +2,7 @@
 
 # Termux Initial Setup Script
 HSS_REPO="https://github.com/zsh-users/zsh-history-substring-search.git"
-ZAS_REPO"="https://github.com/zsh-users/zsh-autosuggestions.git"
+ZAS_REPO="https://github.com/zsh-users/zsh-autosuggestions.git"
 SH_REPO="https://github.com/zsh-users/zsh-syntax-highlighting.git"
 GOGH_REPO="https://github.com/Gogh-Co/Gogh.git"
 
