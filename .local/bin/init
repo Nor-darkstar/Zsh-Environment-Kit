@@ -73,6 +73,9 @@ echo "==misc-cleared=="
 bash ~/.local/bin/crdir
 echo "==user-directories-placed=="
 
+touch ~/.config/termux/motd
+echo "==command-suggestions-removed=="
+
 echo "================================"
 echo "       SETUP COMPLETED"
 echo "================================"
