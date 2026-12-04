@@ -70,7 +70,7 @@ rm -rf ~/.git
 rm -rf ~/zmux
 echo "==misc-cleared=="
 
-sh -c ~/.local/bin/crdir
+bash ~/.local/bin/crdir
 echo "==user-directories-placed=="
 
 echo "================================"
