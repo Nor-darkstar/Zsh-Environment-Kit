@@ -19,7 +19,7 @@ packages=(
     micro
     ncurses-utils
     neofetch
-    rsync
+    #rsync
     tmux
     termux-api
     wget
@@ -46,8 +46,7 @@ for package in "${packages[@]}"; do
 done
 
 git clone https://github.com/Nor-darkstar/zmux.git
-#rsync -avh --progress zmux/ ~/
-cp -rf zmux/ ~/
+cp -rf zmux/. ~/
 echo "=====All Files Synced====="
 
 git clone "$HSS_REPO" "$PLUGIN_PATH/zsh-history-substring-search"
