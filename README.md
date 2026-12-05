@@ -67,7 +67,7 @@ shell pm list packages
 
 Requires Shizuku and its `rish` setup.
 
-### 3. `lct` – Lock Screen Toggler
+### 3. `lct` – Lock Screen Trigger
 
 A lock-screen-based app management automation tool.
 
@@ -99,3 +99,38 @@ pm unsuspend com.example.app
 ```
 
 Enabling and disabling packages operates for Android user 0 by default.
+
+### 5. `termux-backup` – Backup & Restore
+
+A backup and restore utility for your Termux home directory.
+
+- Creates compressed backups using XZ compression.
+- Stores backups in your phone's internal storage.
+- Supports restoring previously created backups.
+
+**Default backup location:**
+```text
+/sdcard/Documents/.backup/termux/
+```
+
+### 6. `pkg.d` – Bulk Package Disable
+
+Disables all packages listed in your package list, processing them one by one.
+
+### 7. `pkg.e` – Bulk Package Enable
+
+Enables previously disabled packages from the same list, processing them one by one.
+
+**Package list configuration:**
+
+Edit the package list to customize which applications are managed:
+
+```bash
+edit ~/.config/pkglist/packages.txt
+```
+
+### 8. `gogh` – Color Scheme Manager
+
+A color scheme installer integrated directly into the Termux home environment.
+
+Use it to install and customize your terminal color schemes without maintaining a separate installation outside your Termux environment.
