@@ -11,3 +11,22 @@ A minimal and customizable Zsh environment for Termux, designed to enhance your 
 - **Automatic App Freezing** – Automatically freeze selected apps when the screen turns off.
 - **Color Scheme Changer** – Easily switch terminal color schemes from one place.
 - **All-in-One Experience** – Essential shell customization and app management in one ready-to-use environment.
+
+## 🚀 Installation
+
+Choose any one of the following commands:
+
+**Using curl**
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Nor-darkstar/zmux/master/.local/bin/init)
+```
+
+**Using wget**
+```bash
+bash <(wget -qO- https://raw.githubusercontent.com/Nor-darkstar/zmux/master/.local/bin/init)
+```
+
+**Using fetch**
+```bash
+bash <(fetch -o - https://raw.githubusercontent.com/Nor-darkstar/zmux/master/.local/bin/init)
+```
